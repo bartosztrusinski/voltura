@@ -9,10 +9,14 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.15.4"
+    "@popperjs/core": "^2.11.8",
+    "astro": "^5.15.4",
+    "bootstrap": "^5.3.8"
   },
   "devDependencies": {
+    "@types/bootstrap": "^5.2.10",
     "prettier": "3.6.2",
-    "prettier-plugin-astro": "0.14.1"
+    "prettier-plugin-astro": "0.14.1",
+    "sass": "^1.93.3"
   }
 }
