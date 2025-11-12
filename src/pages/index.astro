@@ -4,13 +4,22 @@ import Footer from "../components/footer.astro";
 import Layout from "../layouts/layout.astro";
 import Hero from "../components/hero.astro";
 import Banner from "../components/banner.astro";
+import Faq from "../components/faq.astro";
 ---
 
 <Layout>
   <Header />
-  <main class="container">
+  <main class="container d-grid">
     <Hero />
     <Banner />
+    <Faq />
   </main>
   <Footer />
 </Layout>
+<style>
+  main {
+    gap: 2.5rem;
+    margin-top: 2rem;
+    width: min(100% - 2rem, 75rem);
+  }
+</style>

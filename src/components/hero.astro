@@ -3,35 +3,38 @@ import { Image } from "astro:assets";
 import hero from "../assets/hero.png";
 ---
 
-<div class="hero border rounded-4 row bg-white">
-  <div class="col-lg-6 mb-lg-0 mb-5">
-    <h1 class="fw-bold">Moc spotyka efektywność</h1>
-    <p>
-      Odkryj nową linię Voltura e-Line – zaprojektowaną z myślą o mieście i
-      długich trasach
-    </p>
-    <p class="text-light-emphasis">
-      Voltura e-Line to zupełnie nowa generacja samochodów elektrycznych,
-      łączących dynamiczne osiągi z wyjątkową energooszczędnością.
-      Zaprojektowana w oparciu o najnowsze technologie, oferuje nie tylko
-      imponujący zasięg, ale też komfort jazdy na najwyższym poziomie.
-      Nowoczesne systemy wspomagania kierowcy sprawiają, że każda podróż staje
-      się bezpieczniejsza i bardziej intuicyjna. Elegancka sylwetka i
-      dopracowane detale nadwozia podkreślają charakter premium marki Voltura.
-    </p>
-    <button class="btn btn-primary mt-4">Sprawdź szczegóły</button>
+<section class="hero border rounded-4 row bg-white">
+  <div
+    class="col-lg mb-lg-0 mb-5 d-flex justify-content-between flex-column align-items-start"
+  >
+    <div>
+      <h1 class="fw-bold">Moc spotyka efektywność</h1>
+      <p>
+        Odkryj nową linię Voltura e-Line – zaprojektowaną z myślą o mieście i
+        długich trasach
+      </p>
+      <p class="text-light-emphasis">
+        Voltura e-Line to zupełnie nowa generacja samochodów elektrycznych,
+        łączących dynamiczne osiągi z wyjątkową energooszczędnością.
+        Zaprojektowana w oparciu o najnowsze technologie, oferuje nie tylko
+        imponujący zasięg, ale też komfort jazdy na najwyższym poziomie.
+        Nowoczesne systemy wspomagania kierowcy sprawiają, że każda podróż staje
+        się bezpieczniejsza i bardziej intuicyjna. Elegancka sylwetka i
+        dopracowane detale nadwozia podkreślają charakter premium marki Voltura.
+      </p>
+    </div>
+    <button class="btn btn-primary">Sprawdź szczegóły</button>
   </div>
-  <div class="col-lg-6">
+  <div class="col-lg">
     <Image
       src={hero}
       alt="Voltura car showcase"
       class="img-fluid h-100 rounded-4 object-fit-cover"
     />
   </div>
-</div>
+</section>
 <style>
   .hero {
-    margin-top: 2rem;
     padding: 1.75rem;
   }
   h1 {
