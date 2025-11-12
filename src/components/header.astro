@@ -1,7 +1,24 @@
-<header class="navbar border-bottom">
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+---
+
+<header class="navbar border-bottom bg-white">
   <div class="container">
-    <a class="navbar-brand fw-bold" href="#">Voltura Motors</a>
+    <a class="navbar-brand fw-bold" href="/">
+      <Image
+        src={logo}
+        alt="Voltura Motors logo"
+        width={44}
+        height={44}
+      />Voltura Motors</a
+    >
     <button class="btn btn-success" type="button">Zaplanuj jazdę testową</button
     >
   </div>
 </header>
+<style>
+  a {
+    font-size: 1.125rem;
+  }
+</style>
