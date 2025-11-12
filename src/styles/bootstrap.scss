@@ -2,7 +2,13 @@
 @import "bootstrap/scss/functions";
 
 // Optional variable overrides
-// $primary: #ffa500;
+$primary: #123c82;
+$success: #28483b;
+$btn-padding-y: 0.625rem;
+$btn-padding-x: 1rem;
+$btn-font-size: 0.875rem;
+$btn-font-weight: 700;
+$btn-border-radius: 0.5rem;
 
 // Required imports
 @import "bootstrap/scss/variables";
