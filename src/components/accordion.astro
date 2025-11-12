@@ -1,0 +1,55 @@
+---
+const faqItems = [
+  {
+    question: "Jakie korzyści daje flota elektryczna Voltura?",
+    answer:
+      "Niższe koszty eksploatacji, prosta obsługa serwisowa i wizerunek marki dbającej o środowisko.",
+  },
+  {
+    question: "Czy samochody Voltura sprawdzą się w trasach długodystansowych?",
+    answer:
+      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam laboriosam doloribus architecto, quas recusandae accusantium cupiditate repudiandae. Beatae porro, a eum ipsa rerum sit temporibus aliquid magni! Magnam, deleniti obcaecati?",
+  },
+  {
+    question: "Jakie wsparcie serwisowe oferujecie dla flot?",
+    answer:
+      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum neque doloribus eos. Nesciunt, optio quod sed qui illum placeat voluptates blanditiis. Soluta nihil commodi unde sed fugiat, voluptas labore optio?",
+  },
+];
+---
+
+<div class="accordion accordion-flush d-grid gap-3" id="faqAccordion">
+  {
+    faqItems.map((item, index) => (
+      <div class="accordion-item rounded-3 ">
+        <h3 class="accordion-header">
+          <button
+            class={`${index === 0 ? "" : "collapsed"} accordion-button bg-white fw-bolder rounded-3 shadow-none p-3`}
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target={`#collapse-${index}`}
+            aria-expanded={index === 0 ? "true" : "false"}
+            aria-controls={`collapse-${index}`}
+          >
+            {item.question}
+          </button>
+        </h3>
+        <div
+          id={`collapse-${index}`}
+          class={`${index === 0 ? "show" : ""} accordion-collapse bg-white rounded-3 collapse`}
+          data-bs-parent="#faqAccordion"
+        >
+          <div class="accordion-body">{item.answer}</div>
+        </div>
+      </div>
+    ))
+  }
+</div>
+<style>
+  .accordion-item:not(:has(.collapsed)) {
+    border: 1px solid #6b7280 !important;
+  }
+  .collapsed {
+    background-color: #e5e7eb !important;
+  }
+</style>
