@@ -1,0 +1,78 @@
+{
+  "cars": [
+    {
+      "id": 1,
+      "model": "ZX 2025",
+      "body-type": "Sedan",
+      "wheel-drive": "AWD",
+      "drive-type": "Elektryczny",
+      "image": "assets/images/zx.png",
+      "colors": ["#1F2937", "#F3F4F6", "#28483B"],
+      "versions": [
+        { "name": "Podstawowa", "price-modifier": 0 },
+        { "name": "Sport", "price-modifier": 20000 },
+        { "name": "Performance", "price-modifier": 40000 }
+      ],
+      "extras": [
+        { "name": "Koła zimowe", "price-modifier": 5000 },
+        { "name": "Akcesoria", "price-modifier": 3000 }
+      ],
+      "base-price": 100999,
+      "acceleration-0-100": 5.8,
+      "v-max": 210,
+      "charging": 120,
+      "range": 400,
+      "trunk-space": 520,
+      "warranty-years": 5
+    },
+    {
+      "id": 2,
+      "model": "PX 2025",
+      "body-type": "SUV",
+      "wheel-drive": "AWD",
+      "drive-type": "Hybrydowy",
+      "image": "assets/images/px.png",
+      "colors": ["#0D9488", "#28483B", "#374151"],
+      "versions": [
+        { "name": "Podstawowa", "price-modifier": 0 },
+        { "name": "Ekonomiczna", "price-modifier": 10000 },
+        { "name": "Luksusowa", "price-modifier": 25000 }
+      ],
+      "extras": [
+        { "name": "Nawigacja", "price-modifier": 8000 },
+        { "name": "Ogrzewanie siedzeń", "price-modifier": 4000 }
+      ],
+      "base-price": 120999,
+      "acceleration-0-100": 7.2,
+      "v-max": 180,
+      "charging": 50,
+      "range": 500,
+      "trunk-space": 600,
+      "warranty-years": 4
+    },
+    {
+      "id": 3,
+      "model": "SX 2025",
+      "body-type": "Sedan",
+      "wheel-drive": "AWD",
+      "drive-type": "Elektryczny",
+      "image": "assets/images/sx.png",
+      "colors": ["#2563EB", "#0D9488", "#9CA3AF"],
+      "versions": [
+        { "name": "Podstawowa", "price-modifier": 0 },
+        { "name": "Luksusowa", "price-modifier": 15000 }
+      ],
+      "extras": [
+        { "name": "Nawigacja", "price-modifier": 8000 },
+        { "name": "Audio premium", "price-modifier": 7000 }
+      ],
+      "base-price": 99999,
+      "acceleration-0-100": 6.5,
+      "v-max": 220,
+      "charging": 100,
+      "range": 300,
+      "trunk-space": 450,
+      "warranty-years": 3
+    }
+  ]
+}
