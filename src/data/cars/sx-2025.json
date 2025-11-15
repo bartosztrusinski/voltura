@@ -1,0 +1,23 @@
+{
+  "model": "SX 2025",
+  "body_type": "Sedan",
+  "wheel_drive": "AWD",
+  "drive_type": "Elektryczny",
+  "image": "assets/images/sx.png",
+  "colors": ["#2563EB", "#0D9488", "#9CA3AF"],
+  "versions": [
+    { "name": "Podstawowa", "price_modifier": 0 },
+    { "name": "Luksusowa", "price_modifier": 15000 }
+  ],
+  "extras": [
+    { "name": "Nawigacja", "price_modifier": 8000 },
+    { "name": "Audio premium", "price_modifier": 7000 }
+  ],
+  "base_price": 99999,
+  "acceleration_0_100": 6.5,
+  "v_max": 220,
+  "charging": 100,
+  "range": 300,
+  "trunk_space": 450,
+  "warranty_years": 3
+}

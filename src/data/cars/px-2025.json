@@ -1,0 +1,24 @@
+{
+  "model": "PX 2025",
+  "body_type": "SUV",
+  "wheel_drive": "AWD",
+  "drive_type": "Hybrydowy",
+  "image": "assets/images/px.png",
+  "colors": ["#0D9488", "#28483B", "#374151"],
+  "versions": [
+    { "name": "Podstawowa", "price_modifier": 0 },
+    { "name": "Ekonomiczna", "price_modifier": 10000 },
+    { "name": "Luksusowa", "price_modifier": 25000 }
+  ],
+  "extras": [
+    { "name": "Nawigacja", "price_modifier": 8000 },
+    { "name": "Ogrzewanie siedzeń", "price_modifier": 4000 }
+  ],
+  "base_price": 120999,
+  "acceleration_0_100": 7.2,
+  "v_max": 180,
+  "charging": 50,
+  "range": 500,
+  "trunk_space": 600,
+  "warranty_years": 4
+}

@@ -1,0 +1,24 @@
+{
+  "model": "ZX 2025",
+  "body_type": "Sedan",
+  "wheel_drive": "AWD",
+  "drive_type": "Elektryczny",
+  "image": "assets/images/zx.png",
+  "colors": ["#1F2937", "#F3F4F6", "#28483B"],
+  "versions": [
+    { "name": "Podstawowa", "price_modifier": 0 },
+    { "name": "Sport", "price_modifier": 20000 },
+    { "name": "Performance", "price_modifier": 40000 }
+  ],
+  "extras": [
+    { "name": "Koła zimowe", "price_modifier": 5000 },
+    { "name": "Akcesoria", "price_modifier": 3000 }
+  ],
+  "base_price": 100999,
+  "acceleration_0_100": 5.8,
+  "v_max": 210,
+  "charging": 120,
+  "range": 400,
+  "trunk_space": 520,
+  "warranty_years": 5
+}
