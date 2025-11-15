@@ -1,4 +1,4 @@
-import { type FormEvent } from "react";
+import { useId, type FormEvent } from "react";
 import { carBodyTypes, carDriveTypes } from "../constants";
 import { carFilterSchema } from "../schemas";
 import type { CarFilters } from "../types";
@@ -8,6 +8,8 @@ type Props = {
 };
 
 export function CarFilterForm({ onSubmit }: Props) {
+  const id = useId();
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -34,14 +36,13 @@ export function CarFilterForm({ onSubmit }: Props) {
     >
       <div className="row row-cols-auto gx-4">
         <div className="col d-flex align-items-center">
-          <label htmlFor="type" className="me-2">
+          <label htmlFor={`${id}-body`} className="me-2">
             Typ
           </label>
           <select
-            id="type"
+            id={`${id}-body`}
             name="body_type"
             className="form-select py-2"
-            aria-label="Typ nadwozia"
           >
             <option value="">Wszystkie</option>
             {carBodyTypes.map((type) => (
@@ -52,14 +53,13 @@ export function CarFilterForm({ onSubmit }: Props) {
           </select>
         </div>
         <div className="col d-flex align-items-center">
-          <label htmlFor="drive" className="me-2">
+          <label htmlFor={`${id}-drive`} className="me-2">
             Napęd
           </label>
           <select
-            id="drive"
+            id={`${id}-drive`}
             name="drive_type"
             className="form-select py-2"
-            aria-label="Typ napędu"
           >
             <option value="">Wszystkie</option>
             {carDriveTypes.map((type) => (
