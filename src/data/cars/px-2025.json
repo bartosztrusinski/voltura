@@ -3,7 +3,7 @@
   "body_type": "SUV",
   "wheel_drive": "AWD",
   "drive_type": "Hybrydowy",
-  "image": "assets/images/px.png",
+  "image": "../../assets/cars/px.png",
   "colors": ["#0D9488", "#28483B", "#374151"],
   "versions": [
     { "name": "Podstawowa", "price_modifier": 0 },

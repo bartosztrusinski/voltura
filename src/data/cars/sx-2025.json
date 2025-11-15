@@ -3,7 +3,7 @@
   "body_type": "Sedan",
   "wheel_drive": "AWD",
   "drive_type": "Elektryczny",
-  "image": "assets/images/sx.png",
+  "image": "../../assets/cars/sx.png",
   "colors": ["#2563EB", "#0D9488", "#9CA3AF"],
   "versions": [
     { "name": "Podstawowa", "price_modifier": 0 },
