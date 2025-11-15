@@ -2,7 +2,7 @@
   "model": "ZX 2025",
   "body_type": "Sedan",
   "wheel_drive": "AWD",
-  "drive_type": "Elektryczny",
+  "drive_type": "Hybrydowy",
   "image": "assets/images/zx.png",
   "colors": ["#1F2937", "#F3F4F6", "#28483B"],
   "versions": [
