@@ -1,10 +1,14 @@
-import { z } from "astro:content";
+import { z } from "astro:schema";
+import { carBodyTypes, carDriveTypes } from "./constants";
+
+const bodyTypeEnum = z.enum(carBodyTypes);
+const driveTypeEnum = z.enum(carDriveTypes);
 
 export const carSchema = z.object({
   model: z.string(),
-  body_type: z.enum(["Sedan", "SUV", "Hatchback", "Coupe"]),
+  body_type: bodyTypeEnum,
   wheel_drive: z.enum(["FWD", "RWD", "AWD"]),
-  drive_type: z.enum(["Elektryczny", "Hybrydowy", "Spalinowy"]),
+  drive_type: driveTypeEnum,
   image: z.string(),
   colors: z.array(z.string().regex(/^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})$/)),
   versions: z.array(
@@ -27,3 +31,20 @@ export const carSchema = z.object({
   trunk_space: z.number().positive(),
   warranty_years: z.number().int().nonnegative(),
 });
+
+export const carFilterSchema = z
+  .object({
+    body_type: bodyTypeEnum.optional(),
+    drive_type: driveTypeEnum.optional(),
+    price_min: z.coerce.number().int().nonnegative().optional(),
+    price_max: z.coerce.number().int().nonnegative().optional(),
+  })
+  .refine(
+    ({ price_min, price_max }) =>
+      price_min === undefined || price_max === undefined
+        ? true
+        : price_min <= price_max,
+    () => ({
+      message: "Cena minimalna nie może być większa niż cena maksymalna",
+    }),
+  );
