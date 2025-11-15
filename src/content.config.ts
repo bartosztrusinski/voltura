@@ -4,7 +4,7 @@ import { carSchema } from "./schemas";
 
 const cars = defineCollection({
   loader: glob({ base: "./src/data/cars", pattern: "*.json" }),
-  schema: carSchema,
+  schema: ({ image }) => carSchema(image),
 });
 
 export const collections = { cars };

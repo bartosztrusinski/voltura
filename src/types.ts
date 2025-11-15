@@ -1,7 +1,7 @@
 import type { z } from "astro:content";
 import type { carSchema } from "./schemas";
 
-export type Car = z.infer<typeof carSchema>;
+export type Car = z.infer<ReturnType<typeof carSchema>>;
 
 export type CarBodyType = Car["body_type"];
 
