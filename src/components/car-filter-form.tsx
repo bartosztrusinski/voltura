@@ -32,8 +32,8 @@ export function CarFilterForm({ onSubmit }: Props) {
       onSubmit={handleSubmit}
       className="d-flex justify-content-between align-items-center flex-wrap px-0"
     >
-      <div className="row row-cols-auto gx-4 justify-content-start">
-        <div className="col d-flex justify-content-center align-items-center">
+      <div className="row row-cols-auto gx-4">
+        <div className="col d-flex align-items-center">
           <label htmlFor="type" className="me-2">
             Typ
           </label>
@@ -51,7 +51,7 @@ export function CarFilterForm({ onSubmit }: Props) {
             ))}
           </select>
         </div>
-        <div className="col d-flex justify-content-center align-items-center">
+        <div className="col d-flex align-items-center">
           <label htmlFor="drive" className="me-2">
             Napęd
           </label>
@@ -69,12 +69,9 @@ export function CarFilterForm({ onSubmit }: Props) {
             ))}
           </select>
         </div>
-        <div className="col d-flex justify-content-center align-items-center">
-          <label htmlFor="price" className="me-2">
-            Cena
-          </label>
+        <fieldset className="col d-flex align-items-center">
+          <legend className="me-2 m-0 fs-6 w-auto">Cena</legend>
           <input
-            id="price-min"
             name="price_min"
             type="number"
             min="0"
@@ -83,14 +80,13 @@ export function CarFilterForm({ onSubmit }: Props) {
           />
           <span className="mx-2">-</span>
           <input
-            id="price-max"
             name="price_max"
             type="number"
             min="0"
             step="1000"
             className="form-control py-2"
           />
-        </div>
+        </fieldset>
       </div>
       <button type="submit" className="btn btn-success px-5">
         Filtruj
