@@ -16,7 +16,7 @@ const cars = (await getCollection("cars")).map((item) => item.data);
   <Header />
   <main class="container d-grid px-0">
     <Hero />
-    <CarListing client:load cars={cars} />
+    <CarListing client:only cars={cars} />
     <CtaBanner />
     <Faq />
     <ImageBanner />
