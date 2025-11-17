@@ -47,7 +47,10 @@ export function CarDetails({ car }: Props) {
   ];
 
   return (
-    <div className="border rounded-3" style={{ padding: "0.75rem 1rem" }}>
+    <div
+      className="border rounded-3 flex-grow-1"
+      style={{ padding: "0.75rem 1rem" }}
+    >
       <h5 className="fs-6 fw-bold mb-2">Kluczowe cechy</h5>
       <hr className="my-2" />
       <div
