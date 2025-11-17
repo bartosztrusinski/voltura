@@ -1,13 +1,14 @@
-import { useState, type FormEvent } from "react";
+import { type Dispatch, type FormEvent, type SetStateAction } from "react";
 import type { Car, CarConfig } from "../types";
-import { loadConfig, saveConfig } from "../utils";
+import { saveConfig } from "../utils";
 
 type Props = {
   car: Car;
+  config: CarConfig;
+  onConfigChange: Dispatch<SetStateAction<CarConfig>>;
 };
 
-export function CarConfigurator({ car }: Props) {
-  const [config, setConfig] = useState<CarConfig>(() => loadConfig(car));
+export function CarConfigurator({ car, config, onConfigChange }: Props) {
   const selectedVersion = car.versions[config.versionIndex];
   const selectedExtras = config.extraIndices
     .map((index) => car.extras[index])
@@ -18,7 +19,7 @@ export function CarConfigurator({ car }: Props) {
     selectedExtras.reduce((sum, extra) => sum + extra.price_modifier, 0);
 
   function toggleExtra(index: number) {
-    setConfig((prev) => {
+    onConfigChange((prev) => {
       const extraIndices = prev.extraIndices.includes(index)
         ? prev.extraIndices.filter((i) => i !== index)
         : [...prev.extraIndices, index];
@@ -53,7 +54,7 @@ export function CarConfigurator({ car }: Props) {
               style={{ fontSize: "0.8125rem" }}
               aria-pressed={config.versionIndex === index}
               onClick={() =>
-                setConfig((prev) => ({ ...prev, versionIndex: index }))
+                onConfigChange((prev) => ({ ...prev, versionIndex: index }))
               }
             >
               {version.name}
@@ -81,7 +82,7 @@ export function CarConfigurator({ car }: Props) {
                 backgroundColor: color,
               }}
               onClick={() =>
-                setConfig((prev) => ({ ...prev, colorIndex: index }))
+                onConfigChange((prev) => ({ ...prev, colorIndex: index }))
               }
               aria-label={color}
               aria-pressed={config.colorIndex === index}

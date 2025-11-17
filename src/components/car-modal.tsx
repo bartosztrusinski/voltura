@@ -1,8 +1,9 @@
-import { forwardRef, useId } from "react";
+import { forwardRef, useId, useState } from "react";
 import { Gallery } from "./gallery";
 import { CarConfigurator } from "./car-configurator";
 import { CarDetails } from "./car-details";
-import type { Car } from "../types";
+import type { Car, CarConfig } from "../types";
+import { loadConfig, saveConfig } from "../utils";
 import heroImage from "../assets/hero.png";
 import sample1Image from "../assets/modal/sample-1.png";
 import sample2Image from "../assets/modal/sample-2.png";
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
+  const [config, setConfig] = useState<CarConfig>(() => loadConfig(car));
   const id = useId();
 
   return (
@@ -47,7 +49,11 @@ export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
               images={[heroImage, sample1Image, sample2Image, sample3Image]}
             />
             <div>
-              <CarConfigurator car={car} />
+              <CarConfigurator
+                car={car}
+                config={config}
+                onConfigChange={setConfig}
+              />
               <CarDetails car={car} />
             </div>
           </div>
@@ -59,7 +65,11 @@ export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
             >
               Anuluj
             </button>
-            <button type="button" className="btn btn-primary">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => saveConfig(car, config)}
+            >
               Znajdź dealera
             </button>
           </div>
