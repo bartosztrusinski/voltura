@@ -33,8 +33,12 @@ export function CarFilterForm({ onSubmit }: Props) {
     <form
       onSubmit={handleSubmit}
       className="d-flex justify-content-between align-items-center flex-wrap px-0"
+      style={{ fontSize: "0.875rem" }}
     >
-      <div className="row row-cols-auto gx-4">
+      <div
+        className="d-grid gap-4"
+        style={{ gridTemplateColumns: "repeat(4, auto)" }}
+      >
         <div className="col d-flex align-items-center">
           <label htmlFor={`${id}-body`} className="me-2">
             Typ
@@ -43,6 +47,7 @@ export function CarFilterForm({ onSubmit }: Props) {
             id={`${id}-body`}
             name="body_type"
             className="form-select py-2"
+            style={{ width: "10rem" }}
           >
             <option value="">Wszystkie</option>
             {carBodyTypes.map((type) => (
@@ -60,6 +65,7 @@ export function CarFilterForm({ onSubmit }: Props) {
             id={`${id}-drive`}
             name="drive_type"
             className="form-select py-2"
+            style={{ width: "10rem" }}
           >
             <option value="">Wszystkie</option>
             {carDriveTypes.map((type) => (
@@ -77,6 +83,7 @@ export function CarFilterForm({ onSubmit }: Props) {
             min="0"
             step="1000"
             className="form-control py-2"
+            style={{ maxWidth: "5rem" }}
           />
           <span className="mx-2">-</span>
           <input
@@ -85,6 +92,7 @@ export function CarFilterForm({ onSubmit }: Props) {
             min="0"
             step="1000"
             className="form-control py-2"
+            style={{ maxWidth: "5rem" }}
           />
         </fieldset>
       </div>
