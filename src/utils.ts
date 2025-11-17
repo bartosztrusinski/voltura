@@ -1,4 +1,4 @@
-import type { Car, CarFilters } from "./types";
+import type { Car, CarConfig, CarFilters, StoredCarConfig } from "./types";
 
 type FilterPredicate = (car: Car) => boolean;
 
@@ -36,4 +36,62 @@ function createPredicate<K extends keyof CarFilters>(
   const value = filters[key];
   const builder = predicateBuilders[key];
   return builder && value ? builder(value) : null;
+}
+
+const initialConfiguration: CarConfig = {
+  versionIndex: 0,
+  colorIndex: 0,
+  extraIndices: [],
+};
+
+export function loadConfig(car: Car): CarConfig {
+  if (typeof window === "undefined") {
+    return initialConfiguration;
+  }
+
+  const rawData = localStorage.getItem(car.model);
+
+  if (!rawData) {
+    return initialConfiguration;
+  }
+
+  try {
+    const storedConfig = JSON.parse(rawData) as StoredCarConfig;
+
+    const versionIndex = storedConfig.version
+      ? car.versions.findIndex(
+          (version) => version.name === storedConfig.version,
+        )
+      : -1;
+    const colorIndex = storedConfig.color
+      ? car.colors.findIndex((color) => color === storedConfig.color)
+      : -1;
+    const extraIndices = storedConfig.extras
+      ? storedConfig.extras
+          .map((extraName) =>
+            car.extras.findIndex((extra) => extra.name === extraName),
+          )
+          .filter((index) => index >= 0)
+      : [];
+
+    return {
+      versionIndex: versionIndex >= 0 ? versionIndex : 0,
+      colorIndex: colorIndex >= 0 ? colorIndex : 0,
+      extraIndices,
+    };
+  } catch {
+    return initialConfiguration;
+  }
+}
+
+export function saveConfig(car: Car, config: CarConfig) {
+  const storedConfig: StoredCarConfig = {
+    version: car.versions[config.versionIndex].name,
+    color: car.colors[config.colorIndex],
+    extras: config.extraIndices
+      .map((index) => car.extras[index].name)
+      .filter(Boolean),
+  };
+
+  localStorage.setItem(car.model, JSON.stringify(storedConfig));
 }

@@ -13,3 +13,15 @@ export type CarFilters = {
   price_min?: number;
   price_max?: number;
 };
+
+export type CarConfig = {
+  versionIndex: number;
+  colorIndex: number;
+  extraIndices: number[];
+};
+
+export type StoredCarConfig = {
+  version: Car["versions"][number]["name"];
+  color: Car["colors"][number];
+  extras: Car["extras"][number]["name"][];
+};

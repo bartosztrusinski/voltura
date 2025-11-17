@@ -1,43 +1,34 @@
 import { useState, type FormEvent } from "react";
-import type { Car } from "../types";
+import type { Car, CarConfig } from "../types";
+import { loadConfig, saveConfig } from "../utils";
 
 type Props = {
   car: Car;
 };
 
 export function CarConfigurator({ car }: Props) {
-  const [selectedVersionIndex, setSelectedVersionIndex] = useState(0);
-  const [selectedColorIndex, setSelectedColorIndex] = useState(0);
-  const [selectedExtrasIndices, setSelectedExtrasIndices] = useState<number[]>(
-    [],
-  );
-
-  const selectedVersion = car.versions[selectedVersionIndex];
-  const selectedColor = car.colors[selectedColorIndex];
-  const selectedExtras = selectedExtrasIndices.map(
-    (index) => car.extras[index],
-  );
-
+  const [config, setConfig] = useState<CarConfig>(() => loadConfig(car));
+  const selectedVersion = car.versions[config.versionIndex];
+  const selectedExtras = config.extraIndices
+    .map((index) => car.extras[index])
+    .filter(Boolean);
   const totalPrice =
     car.base_price +
     selectedVersion.price_modifier +
     selectedExtras.reduce((sum, extra) => sum + extra.price_modifier, 0);
 
   function toggleExtra(index: number) {
-    setSelectedExtrasIndices((prevExtras) =>
-      prevExtras.includes(index)
-        ? prevExtras.filter((i) => i !== index)
-        : [...prevExtras, index],
-    );
+    setConfig((prev) => {
+      const extraIndices = prev.extraIndices.includes(index)
+        ? prev.extraIndices.filter((i) => i !== index)
+        : [...prev.extraIndices, index];
+      return { ...prev, extraIndices };
+    });
   }
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    console.log({
-      version: selectedVersion.name,
-      color: selectedColor,
-      extras: selectedExtras.map((extra) => extra.name),
-    });
+    saveConfig(car, config);
   }
 
   return (
@@ -58,10 +49,12 @@ export function CarConfigurator({ car }: Props) {
             <button
               key={version.name}
               type="button"
-              className={`btn btn-sm rounded-3 flex-grow-1 py-2 ${selectedVersionIndex === index ? "btn-primary" : "btn-outline border fw-normal"}`}
+              className={`btn btn-sm rounded-3 flex-grow-1 py-2 ${config.versionIndex === index ? "btn-primary" : "btn-outline border fw-normal"}`}
               style={{ fontSize: "0.8125rem" }}
-              aria-pressed={selectedVersionIndex === index}
-              onClick={() => setSelectedVersionIndex(index)}
+              aria-pressed={config.versionIndex === index}
+              onClick={() =>
+                setConfig((prev) => ({ ...prev, versionIndex: index }))
+              }
             >
               {version.name}
             </button>
@@ -81,15 +74,17 @@ export function CarConfigurator({ car }: Props) {
             <button
               key={color}
               type="button"
-              className={`border btn btn-sm rounded-3 ${selectedColorIndex === index ? "border-3" : "border-1"}`}
+              className={`border btn btn-sm rounded-3 ${config.colorIndex === index ? "border-3" : "border-1"}`}
               style={{
                 width: "1.875rem",
                 height: "1.875rem",
                 backgroundColor: color,
               }}
-              onClick={() => setSelectedColorIndex(index)}
+              onClick={() =>
+                setConfig((prev) => ({ ...prev, colorIndex: index }))
+              }
               aria-label={color}
-              aria-pressed={selectedColorIndex === index}
+              aria-pressed={config.colorIndex === index}
             />
           ))}
         </div>
@@ -107,9 +102,9 @@ export function CarConfigurator({ car }: Props) {
             <button
               key={extra.name}
               type="button"
-              className={`btn btn-sm rounded-3 py-2 flex-grow-1 ${selectedExtrasIndices.includes(index) ? "btn-primary" : "btn-outline border fw-normal"}`}
+              className={`btn btn-sm rounded-3 py-2 flex-grow-1 ${config.extraIndices.includes(index) ? "btn-primary" : "btn-outline border fw-normal"}`}
               style={{ fontSize: "0.8125rem" }}
-              aria-pressed={selectedExtrasIndices.includes(index)}
+              aria-pressed={config.extraIndices.includes(index)}
               onClick={() => toggleExtra(index)}
             >
               {extra.name}
@@ -135,7 +130,7 @@ export function CarConfigurator({ car }: Props) {
       </div>
 
       <button
-        type="button"
+        type="submit"
         className="btn btn-success"
         style={{ marginTop: "0.9375rem", paddingBlock: "0.75rem" }}
       >
