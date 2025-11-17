@@ -6,12 +6,17 @@ import Hero from "../components/hero.astro";
 import CtaBanner from "../components/cta-banner.astro";
 import Faq from "../components/faq.astro";
 import ImageBanner from "../components/image-banner.astro";
+import { CarListing } from "../components/car-listing";
+import { getCollection } from "astro:content";
+
+const cars = (await getCollection("cars")).map((item) => item.data);
 ---
 
 <Layout>
   <Header />
-  <main class="container d-grid">
+  <main class="container d-grid px-0">
     <Hero />
+    <CarListing client:load cars={cars} />
     <CtaBanner />
     <Faq />
     <ImageBanner />
