@@ -1,34 +1,42 @@
 import type { ImageMetadata } from "astro";
+import { useState } from "react";
 
 type Props = {
+  carModel: string;
   images: [ImageMetadata, ImageMetadata, ImageMetadata, ImageMetadata];
 };
 
-export function Gallery({ images }: Props) {
+export function Gallery({ carModel, images }: Props) {
+  const [heroImage, setHeroImage] = useState(images[0]);
+
   return (
     <div>
       <img
-        src={images[0].src}
-        alt=""
+        src={heroImage.src}
+        alt={carModel}
         className="img-fluid w-100 rounded-3 object-fit-cover"
         style={{ height: "23.25rem" }}
       />
-      <div
-        className="d-grid"
-        style={{
-          gridAutoFlow: "column",
-          gap: "1.875rem",
-          marginTop: "1.25rem",
-        }}
-      >
-        {images.slice(1).map((image) => (
-          <img
+
+      <div className="d-flex" style={{ marginTop: "1.25rem", gap: "1.875rem" }}>
+        {images.map((image) => (
+          <button
             key={image.src}
-            src={image.src}
-            alt=""
-            className="img-fluid w-100 rounded-3 object-fit-cover"
-            style={{ height: "7.5rem" }}
-          />
+            type="button"
+            onClick={() => setHeroImage(image)}
+            className="border-0 p-0 bg-transparent"
+            style={{
+              cursor: "pointer",
+              display: image.src === heroImage.src ? "none" : "block",
+            }}
+          >
+            <img
+              src={image.src}
+              alt={carModel}
+              className="img-fluid rounded-3 object-fit-cover"
+              style={{ height: "7.5rem", width: "12.5rem" }}
+            />
+          </button>
         ))}
       </div>
     </div>

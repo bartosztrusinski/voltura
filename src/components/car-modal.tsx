@@ -57,6 +57,7 @@ export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
             style={{ gridTemplateColumns: "41.25rem 1fr", gap: "2.25rem" }}
           >
             <Gallery
+              carModel={car.model}
               images={[heroImage, sample1Image, sample2Image, sample3Image]}
             />
             <div className="d-flex flex-column" style={{ gap: "0.75rem" }}>
