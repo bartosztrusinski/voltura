@@ -13,7 +13,7 @@ export function Gallery({ carModel, images }: Props) {
     <div>
       <img
         src={heroImage.src}
-        alt={carModel}
+        alt={`Voltura ${carModel}`}
         className="img-fluid w-100 rounded-3 object-fit-cover"
         style={{ height: "23.25rem" }}
       />
@@ -32,7 +32,7 @@ export function Gallery({ carModel, images }: Props) {
           >
             <img
               src={image.src}
-              alt={carModel}
+              alt={`Voltura ${carModel}`}
               className="img-fluid rounded-3 object-fit-cover"
               style={{ height: "7.5rem", width: "12.5rem" }}
             />

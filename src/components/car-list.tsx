@@ -47,7 +47,7 @@ export function CarList({ cars }: Props) {
             <article className="card rounded-4 bg-white">
               <img
                 src={car.image.src}
-                alt={car.model}
+                alt={`Voltura ${car.model}`}
                 className="card-img-top rounded-top-4 object-fit-cover"
                 style={{ height: "12.5rem" }}
               />
