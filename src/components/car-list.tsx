@@ -55,14 +55,17 @@ export function CarList({ cars }: Props) {
                 className="card-body"
                 style={{ padding: "0.625rem 1rem 1.125rem" }}
               >
-                <h3 className="fw-bold mb-0" style={{ fontSize: "1.125rem" }}>
-                  Voltura {car.model}
-                  <br />
-                  od {car.base_price.toLocaleString("pl-PL")} zł
+                <h3 className="fw-bold mb-0 d-flex flex-column">
+                  <span style={{ fontSize: "1.125rem" }}>
+                    Voltura {car.model}
+                  </span>
+                  <span style={{ fontSize: "1.25rem" }}>
+                    od {car.base_price.toLocaleString("pl-PL")} zł
+                  </span>
                 </h3>
                 <div className="d-flex justify-content-between align-items-center">
                   <span
-                    className="text-muted"
+                    className="text-muted mt-2"
                     style={{ fontSize: "0.8125rem" }}
                   >
                     {car.wheel_drive} • {car.range} km range
@@ -72,7 +75,7 @@ export function CarList({ cars }: Props) {
                     onClick={() => setSelectedCar(car)}
                     style={{
                       fontSize: "0.75rem",
-                      padding: "0.0625rem 1.1875rem",
+                      padding: "0.1875rem 1.0625rem",
                     }}
                   >
                     Sprawdź

@@ -14,13 +14,10 @@ export function CarListing({ cars }: Props) {
 
   return (
     <section>
-      <h2 className="mb-3 fw-bold">Gama naszych samochodów</h2>
-      <div
-        className="border rounded-4 bg-white mb-3"
-        style={{ padding: "0.75rem 2.1875rem 1rem 1.5rem" }}
-      >
-        <CarFilterForm onSubmit={setFilters} />
-      </div>
+      <h2 className="mb-3 fw-bold" style={{ fontSize: "1.75rem" }}>
+        Gama naszych samochodów
+      </h2>
+      <CarFilterForm onSubmit={setFilters} />
       <CarList cars={filteredCars} />
     </section>
   );

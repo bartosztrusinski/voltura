@@ -30,75 +30,92 @@ export function CarFilterForm({ onSubmit }: Props) {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="d-flex justify-content-between align-items-center flex-wrap px-0"
-      style={{ fontSize: "0.875rem" }}
+    <div
+      className="border rounded-4 bg-white mb-3"
+      style={{ padding: "0.75rem 2.1875rem 1rem 1.3125rem" }}
     >
-      <div
-        className="d-grid gap-4"
-        style={{ gridTemplateColumns: "repeat(4, auto)" }}
+      <form
+        onSubmit={handleSubmit}
+        className="d-flex justify-content-between align-items-center flex-wrap px-0"
       >
-        <div className="col d-flex align-items-center">
-          <label htmlFor={`${id}-body`} className="me-2">
-            Typ
-          </label>
-          <select
-            id={`${id}-body`}
-            name="body_type"
-            className="form-select py-2"
-            style={{ width: "10rem" }}
+        <div
+          className="d-grid gap-4"
+          style={{ gridTemplateColumns: "repeat(4, auto)" }}
+        >
+          <div
+            className="d-flex align-items-center text-muted"
+            style={{ gap: "0.875rem" }}
           >
-            <option value="">Wszystkie</option>
-            {carBodyTypes.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="col d-flex align-items-center">
-          <label htmlFor={`${id}-drive`} className="me-2">
-            Napęd
-          </label>
-          <select
-            id={`${id}-drive`}
-            name="drive_type"
-            className="form-select py-2"
-            style={{ width: "10rem" }}
+            <label htmlFor={`${id}-body`} style={{ fontSize: "0.875rem" }}>
+              Typ
+            </label>
+            <select
+              id={`${id}-body`}
+              name="body_type"
+              className="form-select py-2"
+              style={{ width: "10rem", fontSize: "0.875rem" }}
+            >
+              <option value="">Wszystkie</option>
+              {carBodyTypes.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div
+            className="d-flex align-items-center text-muted"
+            style={{ gap: "0.875rem" }}
           >
-            <option value="">Wszystkie</option>
-            {carDriveTypes.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
+            <label htmlFor={`${id}-drive`} style={{ fontSize: "0.875rem" }}>
+              Napęd
+            </label>
+            <select
+              id={`${id}-drive`}
+              name="drive_type"
+              className="form-select py-2"
+              style={{ width: "10rem", fontSize: "0.875rem" }}
+            >
+              <option value="">Wszystkie</option>
+              {carDriveTypes.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+          </div>
+          <fieldset
+            className="col d-flex align-items-center"
+            style={{ gap: "0.5625rem" }}
+          >
+            <legend className="m-0 w-auto" style={{ fontSize: "0.875rem" }}>
+              Cena
+            </legend>
+            <input
+              name="price_min"
+              type="number"
+              min="0"
+              step="1000"
+              className="form-control py-2 pe-1"
+              style={{ maxWidth: "5.4rem", fontSize: "0.875rem" }}
+            />
+            <span className="m-0" style={{ fontSize: "0.875rem" }}>
+              -
+            </span>
+            <input
+              name="price_max"
+              type="number"
+              min="0"
+              step="1000"
+              className="form-control py-2 pe-1"
+              style={{ maxWidth: "5.4rem", fontSize: "0.875rem" }}
+            />
+          </fieldset>
         </div>
-        <fieldset className="col d-flex align-items-center">
-          <legend className="me-2 m-0 fs-6 w-auto">Cena</legend>
-          <input
-            name="price_min"
-            type="number"
-            min="0"
-            step="1000"
-            className="form-control py-2"
-            style={{ maxWidth: "5rem" }}
-          />
-          <span className="mx-2">-</span>
-          <input
-            name="price_max"
-            type="number"
-            min="0"
-            step="1000"
-            className="form-control py-2"
-            style={{ maxWidth: "5rem" }}
-          />
-        </fieldset>
-      </div>
-      <button type="submit" className="btn btn-success px-5">
-        Filtruj
-      </button>
-    </form>
+        <button type="submit" className="btn btn-success px-5">
+          Filtruj
+        </button>
+      </form>
+    </div>
   );
 }
