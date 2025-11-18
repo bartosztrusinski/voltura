@@ -26,24 +26,27 @@ export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
       aria-hidden="true"
     >
       <div
-        className="modal-dialog"
+        className="modal-dialog modal-dialog-centered"
         style={{ "--bs-modal-width": "70rem" } as React.CSSProperties}
       >
         <article
           className="modal-content rounded-0"
           style={{ minHeight: "48.75rem" }}
         >
-          <div className="modal-header" style={{ padding: "1.375rem 1.5rem" }}>
-            <h1
+          <div
+            className="modal-header"
+            style={{ padding: "1.3125rem 2rem 1.3125rem 1.5rem" }}
+          >
+            <h4
               id={id}
               className="modal-title fw-bold"
               style={{ fontSize: "1.125rem" }}
             >
               Voltura {car.model} — Szczegóły modelu
-            </h1>
+            </h4>
             <button
               type="button"
-              className="btn-close"
+              className="btn-close text-muted"
               style={{ fontSize: "0.625rem" }}
               data-bs-dismiss="modal"
               aria-label="Zamknij"
@@ -73,7 +76,7 @@ export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
             <button
               type="button"
               className="btn border fw-normal m-0"
-              style={{ padding: "0.875rem 1.75rem" }}
+              style={{ paddingInline: "1.75rem" }}
               data-bs-dismiss="modal"
             >
               Anuluj
@@ -81,7 +84,6 @@ export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
             <button
               type="button"
               className="btn btn-primary m-0"
-              style={{ paddingBlock: "0.875rem" }}
               onClick={() => saveConfig(car, config)}
             >
               Znajdź dealera

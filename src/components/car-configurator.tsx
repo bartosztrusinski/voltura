@@ -115,10 +115,7 @@ export function CarConfigurator({ car, config, onConfigChange }: Props) {
       </fieldset>
 
       <div className="d-flex flex-column">
-        <span
-          className="text-muted"
-          style={{ fontSize: "0.875rem", marginBottom: "0.4375rem" }}
-        >
+        <span className="text-muted" style={{ fontSize: "0.875rem" }}>
           Cena
         </span>
         <span className="fs-4 fw-bold" role="status" aria-live="polite">
@@ -133,7 +130,7 @@ export function CarConfigurator({ car, config, onConfigChange }: Props) {
       <button
         type="submit"
         className="btn btn-success"
-        style={{ marginTop: "0.9375rem", paddingBlock: "0.75rem" }}
+        style={{ marginTop: "0.5rem", paddingBlock: "0.6875rem" }}
       >
         Znajdź punkt sprzedaży
       </button>

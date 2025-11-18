@@ -8,7 +8,7 @@ export function CarDetails({ car }: Props) {
   const detailRows = [
     {
       label: "0-100 km/h",
-      value: car.acceleration_0_100.toLocaleString("pl-PL", {
+      value: car.acceleration_0_100.toLocaleString("en", {
         style: "unit",
         unit: "second",
         unitDisplay: "narrow",
@@ -52,7 +52,7 @@ export function CarDetails({ car }: Props) {
       style={{ padding: "0.75rem 1rem" }}
     >
       <h5 className="fs-6 fw-bold mb-2">Kluczowe cechy</h5>
-      <hr className="my-2" />
+      <hr className="my-2 text-secondary" />
       <div
         className="d-grid"
         style={{
