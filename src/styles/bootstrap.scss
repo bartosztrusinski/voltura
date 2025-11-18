@@ -18,6 +18,14 @@ $line-height-base: 1;
 $line-height-sm: 1;
 $line-height-lg: 1;
 
+$container-max-widths: (
+  sm: 33.75rem,
+  md: 45rem,
+  lg: 60rem,
+  xl: 75rem,
+  xxl: 75rem,
+);
+
 // Required imports
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/variables-dark";
