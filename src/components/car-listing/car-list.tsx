@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Modal } from "bootstrap";
-import type { Car } from "../types";
-import { CarModal } from "./car-modal";
+import type { Car } from "../../types";
+import { CarModal } from "../car-modal/car-modal";
 
 type Props = {
   cars: Car[];

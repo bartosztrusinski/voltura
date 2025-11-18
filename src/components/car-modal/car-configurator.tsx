@@ -1,6 +1,6 @@
 import { type Dispatch, type FormEvent, type SetStateAction } from "react";
-import type { Car, CarConfig } from "../types";
-import { saveConfig } from "../utils";
+import type { Car, CarConfig } from "../../types";
+import { saveConfig } from "../../utils";
 
 type Props = {
   car: Car;

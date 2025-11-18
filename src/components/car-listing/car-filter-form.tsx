@@ -1,7 +1,7 @@
 import { useId, type FormEvent } from "react";
-import { carBodyTypes, carDriveTypes } from "../constants";
-import { carFilterSchema } from "../schemas";
-import type { CarFilters } from "../types";
+import { carBodyTypes, carDriveTypes } from "../../constants";
+import { carFilterSchema } from "../../schemas";
+import type { CarFilters } from "../../types";
 
 type Props = {
   onSubmit: (filters: CarFilters) => void;

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { CarFilterForm } from "./car-filter-form";
 import { CarList } from "./car-list";
-import type { Car, CarFilters } from "../types";
-import { filterCars } from "../utils";
+import type { Car, CarFilters } from "../../types";
+import { filterCars } from "../../utils";
 
 type Props = {
   cars: Car[];

@@ -6,7 +6,7 @@ type Props = {
   images: [ImageMetadata, ImageMetadata, ImageMetadata, ImageMetadata];
 };
 
-export function Gallery({ carModel, images }: Props) {
+export function CarGallery({ carModel, images }: Props) {
   const [heroImage, setHeroImage] = useState(images[0]);
 
   return (

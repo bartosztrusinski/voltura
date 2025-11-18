@@ -1,13 +1,13 @@
 import { forwardRef, useId, useState } from "react";
-import { Gallery } from "./gallery";
+import { CarGallery } from "./car-gallery";
 import { CarConfigurator } from "./car-configurator";
 import { CarDetails } from "./car-details";
-import type { Car, CarConfig } from "../types";
-import { loadConfig, saveConfig } from "../utils";
-import heroImage from "../assets/hero.png";
-import sample1Image from "../assets/modal/sample-1.png";
-import sample2Image from "../assets/modal/sample-2.png";
-import sample3Image from "../assets/modal/sample-3.png";
+import type { Car, CarConfig } from "../../types";
+import { loadConfig, saveConfig } from "../../utils";
+import heroImage from "../../assets/hero.png";
+import sample1Image from "../../assets/modal/sample-1.png";
+import sample2Image from "../../assets/modal/sample-2.png";
+import sample3Image from "../../assets/modal/sample-3.png";
 
 type Props = {
   car: Car;
@@ -56,7 +56,7 @@ export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
             className="modal-body d-grid px-4"
             style={{ gridTemplateColumns: "41.25rem 1fr", gap: "2.25rem" }}
           >
-            <Gallery
+            <CarGallery
               carModel={car.model}
               images={[heroImage, sample1Image, sample2Image, sample3Image]}
             />
