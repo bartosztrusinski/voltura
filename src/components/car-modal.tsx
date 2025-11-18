@@ -37,10 +37,7 @@ export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
             <h1
               id={id}
               className="modal-title fw-bold"
-              style={{
-                fontSize: "1.125rem",
-                fontFamily: "var(--bs-body-font-family)",
-              }}
+              style={{ fontSize: "1.125rem" }}
             >
               Voltura {car.model} — Szczegóły modelu
             </h1>
