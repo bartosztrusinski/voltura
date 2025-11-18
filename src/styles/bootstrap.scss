@@ -3,17 +3,25 @@
 
 // Optional variable overrides
 $primary: #123c82;
+$secondary: #6b7280;
 $success: #28483b;
+$light: #f7f9fc;
+
+$body-color: #0b1e40;
+$body-bg: $light;
+
+$border-color: #e5e7eb;
+$card-border-color: $border-color;
 
 $font-family-base: "Inter Variable", sans-serif;
 
-$btn-padding-y: 0.875rem;
+$line-height-base: 1.2;
+
+$btn-padding-y: 0.7875rem;
 $btn-padding-x: 1rem;
 $btn-font-size: 0.875rem;
 $btn-font-weight: 700;
 $btn-border-radius: 0.75rem;
-
-$line-height-base: 1.2;
 
 $container-max-widths: (
   sm: 33.75rem,

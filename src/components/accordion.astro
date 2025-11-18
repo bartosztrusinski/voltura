@@ -21,7 +21,7 @@ const faqItems = [
 <div class="accordion accordion-flush d-grid gap-3" id="faqAccordion">
   {
     faqItems.map((item, index) => (
-      <div class="accordion-item rounded-3 shadow-sm">
+      <div class="accordion-item rounded-3">
         <h3 class="accordion-header">
           <button
             class={`${index === 0 ? "" : "collapsed"} accordion-button bg-white fw-bolder rounded-3 shadow-none p-3`}
@@ -39,15 +39,21 @@ const faqItems = [
           class={`${index === 0 ? "show" : ""} accordion-collapse rounded-3 collapse`}
           data-bs-parent="#faqAccordion"
         >
-          <div class="accordion-body pt-0 p-3">{item.answer}</div>
+          <div class="accordion-body pt-0 p-3 rounded-3 bg-white">
+            {item.answer}
+          </div>
         </div>
       </div>
     ))
   }
 </div>
 <style>
+  .accordion-button,
+  .accordion-body {
+    color: #1e1e1e;
+  }
   .accordion-item:not(:has(.collapsed)) {
-    border: 1px solid #6b7280 !important;
+    border: 1px solid var(--bs-secondary) !important;
   }
   .collapsed {
     background-color: #e5e7eb !important;

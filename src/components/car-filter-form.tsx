@@ -43,7 +43,7 @@ export function CarFilterForm({ onSubmit }: Props) {
           style={{ gridTemplateColumns: "repeat(4, auto)" }}
         >
           <div
-            className="d-flex align-items-center text-muted"
+            className="d-flex align-items-center text-secondary"
             style={{ gap: "0.875rem" }}
           >
             <label htmlFor={`${id}-body`} style={{ fontSize: "0.875rem" }}>
@@ -52,7 +52,7 @@ export function CarFilterForm({ onSubmit }: Props) {
             <select
               id={`${id}-body`}
               name="body_type"
-              className="form-select py-2"
+              className="form-select py-2 bg-white"
               style={{ width: "10rem", fontSize: "0.875rem" }}
             >
               <option value="">Wszystkie</option>
@@ -64,7 +64,7 @@ export function CarFilterForm({ onSubmit }: Props) {
             </select>
           </div>
           <div
-            className="d-flex align-items-center text-muted"
+            className="d-flex align-items-center text-secondary"
             style={{ gap: "0.875rem" }}
           >
             <label htmlFor={`${id}-drive`} style={{ fontSize: "0.875rem" }}>
@@ -73,7 +73,7 @@ export function CarFilterForm({ onSubmit }: Props) {
             <select
               id={`${id}-drive`}
               name="drive_type"
-              className="form-select py-2"
+              className="form-select py-2 bg-white"
               style={{ width: "10rem", fontSize: "0.875rem" }}
             >
               <option value="">Wszystkie</option>
@@ -85,7 +85,7 @@ export function CarFilterForm({ onSubmit }: Props) {
             </select>
           </div>
           <fieldset
-            className="col d-flex align-items-center"
+            className="col d-flex align-items-center text-secondary"
             style={{ gap: "0.5625rem" }}
           >
             <legend className="m-0 w-auto" style={{ fontSize: "0.875rem" }}>
@@ -96,7 +96,7 @@ export function CarFilterForm({ onSubmit }: Props) {
               type="number"
               min="0"
               step="1000"
-              className="form-control py-2 pe-1"
+              className="form-control py-2 pe-1 bg-white"
               style={{ maxWidth: "5.4rem", fontSize: "0.875rem" }}
             />
             <span className="m-0" style={{ fontSize: "0.875rem" }}>
@@ -107,7 +107,7 @@ export function CarFilterForm({ onSubmit }: Props) {
               type="number"
               min="0"
               step="1000"
-              className="form-control py-2 pe-1"
+              className="form-control py-2 pe-1 bg-white"
               style={{ maxWidth: "5.4rem", fontSize: "0.875rem" }}
             />
           </fieldset>

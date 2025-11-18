@@ -30,7 +30,7 @@ export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
         style={{ "--bs-modal-width": "70rem" } as React.CSSProperties}
       >
         <article
-          className="modal-content rounded-0"
+          className="modal-content bg-white rounded-0"
           style={{ minHeight: "48.75rem" }}
         >
           <div
@@ -46,7 +46,7 @@ export const CarModal = forwardRef<HTMLDivElement, Props>(({ car }, ref) => {
             </h4>
             <button
               type="button"
-              className="btn-close text-muted"
+              className="btn-close text-secondary"
               style={{ fontSize: "0.625rem" }}
               data-bs-dismiss="modal"
               aria-label="Zamknij"

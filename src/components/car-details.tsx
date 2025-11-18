@@ -66,7 +66,7 @@ export function CarDetails({ car }: Props) {
             key={label}
             className="d-flex justify-content-between align-items-center gap-2"
           >
-            <span className="text-muted">{label}</span>
+            <span className="text-secondary">{label}</span>
             <span>{value}</span>
           </div>
         ))}

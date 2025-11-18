@@ -30,7 +30,7 @@ export function CarList({ cars }: Props) {
 
   if (cars.length === 0) {
     return (
-      <p className="text-center py-3 text-muted fs-5">
+      <p className="text-center py-3 text-secondary fs-5">
         Brak samochodów spełniających kryteria.
       </p>
     );
@@ -44,7 +44,7 @@ export function CarList({ cars }: Props) {
       >
         {cars.map((car) => (
           <li key={car.model}>
-            <article className="card rounded-4">
+            <article className="card rounded-4 bg-white">
               <img
                 src={car.image.src}
                 alt={car.model}
@@ -65,7 +65,7 @@ export function CarList({ cars }: Props) {
                 </h3>
                 <div className="d-flex justify-content-between align-items-center">
                   <span
-                    className="text-muted mt-2"
+                    className="text-secondary mt-2"
                     style={{ fontSize: "0.8125rem" }}
                   >
                     {car.wheel_drive} • {car.range} km range

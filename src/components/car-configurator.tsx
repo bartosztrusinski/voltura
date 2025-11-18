@@ -40,7 +40,7 @@ export function CarConfigurator({ car, config, onConfigChange }: Props) {
     >
       <fieldset>
         <legend
-          className="text-muted"
+          className="text-secondary"
           style={{ fontSize: "0.875rem", marginBottom: "0.4375rem" }}
         >
           Wersja
@@ -65,7 +65,7 @@ export function CarConfigurator({ car, config, onConfigChange }: Props) {
 
       <fieldset>
         <legend
-          className="text-muted"
+          className="text-secondary"
           style={{ fontSize: "0.875rem", marginBottom: "0.4375rem" }}
         >
           Kolor
@@ -93,7 +93,7 @@ export function CarConfigurator({ car, config, onConfigChange }: Props) {
 
       <fieldset>
         <legend
-          className="text-muted"
+          className="text-secondary"
           style={{ fontSize: "0.875rem", marginBottom: "0.4375rem" }}
         >
           Dodatki
@@ -115,7 +115,7 @@ export function CarConfigurator({ car, config, onConfigChange }: Props) {
       </fieldset>
 
       <div className="d-flex flex-column">
-        <span className="text-muted" style={{ fontSize: "0.875rem" }}>
+        <span className="text-secondary" style={{ fontSize: "0.875rem" }}>
           Cena
         </span>
         <span className="fs-4 fw-bold" role="status" aria-live="polite">
